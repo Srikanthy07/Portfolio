@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Srikanth | Java Full Stack Developer Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary-color: #5e43f3;
+      --primary-dark: #4a35d1;
+      --secondary-color: #6c63ff;
+      --light-bg: #f9fafa;
+      --dark-text: #1e1e2f;
+      --medium-text: #444;
+      --light-text: #555;
+      --card-bg: #ffffff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+      scroll-padding-top: 100px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--light-text);
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      color: var(--primary-color);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(94, 67, 243, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark-text);
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      height: 2px;
+      width: 0%;
+      background: var(--primary-color);
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 150px 0 100px;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .hero .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      width: 100%;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.8rem;
+      color: var(--medium-text);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .contact-info-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+
+    .contact-info-hero span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      color: var(--medium-text);
+    }
+
+    .contact-info-hero i {
+      color: var(--primary-color);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2.5rem;
+      max-width: 90%;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .hero-image {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .profile-img {
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 8px solid #e8ebff;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .profile-img:hover img {
+      transform: scale(1.05);
+    }
+
+    /* About Section */
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .about-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-top: 4px solid var(--primary-color);
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      color: var(--dark-text);
+    }
+
+    .card p {
+      font-size: 1rem;
+    }
+
+    /* Technical Skills Section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .skill-category {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+
+    .skill-category h3 {
+      color: var(--primary-color);
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      color: var(--dark-text);
+    }
+
+    .skill-tech {
+      color: var(--medium-text);
+      font-size: 0.95rem;
+    }
+
+    /* Projects Section */
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border-top: 5px solid var(--primary-color);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-content {
+      padding: 2rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--dark-text);
+    }
+
+    .project-card p {
+      margin-bottom: 1.5rem;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .project-tech span {
+      background: #e0e5ff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark-text);
+    }
+
+    /* Education Section */
+    .education-container {
+      max-width: 800px;
+      margin: 0 auto;
+      margin-top: 3rem;
+    }
+
+    .education-item {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .education-details {
+      flex: 1;
+    }
+
+    .education-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-text);
+    }
+
+    .education-item p {
+      color: var(--medium-text);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .education-period {
+      text-align: right;
+      min-width: 150px;
+    }
+
+    .education-period p {
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Experience/Training Section */
+    .experience-container {
+      max-width: 800px;
+      margin: 0 auto;
+      margin-top: 3rem;
+    }
+
+    .experience-item {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--secondary-color);
+    }
+
+    .experience-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-text);
+    }
+
+    .experience-item p {
+      color: var(--medium-text);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .experience-duration {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    /* Certifications Section */
+    .certifications-container {
+      max-width: 800px;
+      margin: 0 auto;
+      margin-top: 3rem;
+    }
+
+    .certification-item {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .certification-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-text);
+    }
+
+    .certification-item p {
+      color: var(--medium-text);
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .certification-duration {
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    .contact-info h3 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .contact-details {
+      margin-bottom: 2rem;
+    }
+
+    .contact-details p {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-details i {
+      color: var(--primary-color);
+      width: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: #f0f2ff;
+      border-radius: 50%;
+      color: var(--primary-color);
+      font-size: 1.2rem;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .contact-form form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--dark-text);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(94, 67, 243, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-text);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+      margin-top: 4rem;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero .container {
+        gap: 30px;
+      }
+      
+      .profile-img {
+        width: 320px;
+        height: 320px;
+      }
+      
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 120px 0 80px;
+      }
+      
+      .hero .container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-content {
+        max-width: 100%;
+      }
+      
+      .hero p {
+        max-width: 100%;
+      }
+      
+      .contact-info-hero {
+        justify-content: center;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .hero-image {
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      
+      .profile-img {
+        width: 280px;
+        height: 280px;
+      }
+      
+      .about-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .education-item {
+        flex-direction: column;
+      }
+      
+      .education-period {
+        text-align: left;
+        margin-top: 1rem;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero h2 {
+        font-size: 1.5rem;
+      }
+      
+      .profile-img {
+        width: 240px;
+        height: 240px;
+      }
+      
+      .card, .skill-category, .project-card {
+        padding: 1.5rem;
+      }
+      
+      .about-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <nav>
+      <div class="logo">Portfolio</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Hi, I'm <span class="highlight">Srikanth</span></h1>
+        <h2>Java Full Stack Developer</h2>
+        
+        <div class="contact-info-hero">
+          <span><i class="fas fa-envelope"></i> srikanthxfs.dev@gmail.com</span>
+          <span><i class="fas fa-phone"></i> 9384175250</span>
+          <span><i class="fab fa-linkedin"></i> in/srikanthy07</span>
+          <span><i class="fas fa-map-marker-alt"></i> Dharmapuri, Tamil Nadu</span>
+        </div>
+        
+        <p>
+          As a dedicated and detail-oriented Java Full Stack Developer with expertise in Java, Spring Boot, 
+          and modern web technologies. Proficient in both frontend and backend development with hands-on 
+          experience in real-world projects. Eager to contribute to innovative software solutions in a 
+          professional environment.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Get In Touch</a>
+          <a href="#projects" class="btn btn-outline">View Projects</a>
+          <a href="#" class="btn btn-outline" onclick="downloadResume()">Download Resume</a>
+        </div>
+      </div>
+      
+      <div class="hero-image">
+        <div class="profile-img">
+          <img src="./my photo.jpeg" alt="Srikanth - Java Full Stack Developer">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-container">
+        <div class="about-text">
+          <p>
+            I am a dedicated and motivated Software Engineer with strong foundation in Java programming 
+            and full stack web development. My academic background in Information Technology combined 
+            with hands-on training has equipped me with practical skills in modern web technologies.
+          </p>
+          <p>
+            I specialize in Java-based web applications using Spring Boot framework, with proficiency 
+            in both frontend technologies (HTML, CSS, JavaScript, jQuery, Bootstrap) and backend 
+            development including database management with MySQL.
+          </p>
+          <p>
+            I'm passionate about creating efficient, scalable web applications and continuously 
+            learning new technologies to enhance my development skills.
+          </p>
+        </div>
+        <div class="about-cards">
+          <div class="card">
+            <h3>Detail-Oriented</h3>
+            <p>Meticulous attention to code quality, testing, and software architecture.</p>
+          </div>
+          <div class="card">
+            <h3>Fast Learner</h3>
+            <p>Quick to adapt to new technologies and development methodologies.</p>
+          </div>
+          <div class="card">
+            <h3>Problem Solver</h3>
+            <p>Strong analytical skills with ability to tackle complex programming challenges.</p>
+          </div>
+          <div class="card">
+            <h3>Team Collaborator</h3>
+            <p>Effective communication and collaboration skills in team environments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Section -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Programming Languages</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <span class="skill-name">Java</span>
+              <span class="skill-tech">Core & Advanced</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">HTML/CSS</span>
+              <span class="skill-tech">Web Technologies</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-tech">Frontend Development</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="skill-category">
+          <h3>Frameworks & Libraries</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <span class="skill-name">Spring Boot</span>
+              <span class="skill-tech">Java Framework</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Bootstrap</span>
+              <span class="skill-tech">CSS Framework</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">jQuery</span>
+              <span class="skill-tech">JavaScript Library</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="skill-category">
+          <h3>Tools & Database</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <span class="skill-name">MySQL</span>
+              <span class="skill-tech">Database Management</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Git & GitHub</span>
+              <span class="skill-tech">Version Control</span>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">VS Code, Eclipse</span>
+              <span class="skill-tech">Development Tools</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience/Training Section -->
+  <section id="experience" class="experience-section">
+    <div class="container">
+      <h2 class="section-title">Internship & Training</h2>
+      <div class="experience-container">
+        <div class="experience-item">
+          <h3>Dev Technology Solutions, Salem, India</h3>
+          <p class="experience-duration">Java Full Stack Intern</p>
+          <p>Completed comprehensive Full Stack internship with hands-on training in Java technologies, 
+          web development, and database management under experienced professionals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-container">
+        <div class="project-card">
+          <div class="project-content">
+            <h3>Enterprise - Employee Management System</h3>
+            <p>
+                Built a full-stack web application for employee data management with CRUD operations, 
+                Developed RESTful APIs using Spring Boot for backend operations with 100% endpoint reliability, 
+                Created responsive frontend with HTML5, CSS3 achieving 100% mobile compatibility across devices, 
+                Implemented database operations with MySQL and JDBC, reducing data retrieval time by 35%.
+            </p>
+            <div class="project-tech">
+              <span>Java Swing</span>
+              <span>JDBC</span>
+              <span>MySQL</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="project-card">
+          <div class="project-content">
+            <h3>Local Body Tax Collection System</h3>
+            <p>
+              Developed an interactive Java Swing application for online tax payment system. 
+              Implemented JDBC for efficient database operations, providing citizens with 
+              user-friendly interface for tax payments.
+            </p>
+            <div class="project-tech">
+              <span>Java Swing</span>
+              <span>MySQ</span>
+              <span>JDBC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="education-section">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="education-container">
+        <div class="education-item">
+          <div class="education-details">
+            <h3>The Kavery Engineering College, Salem</h3>
+            <p>Bachelor of Technology - Information Technology</p>
+          </div>
+          <div class="education-period">
+            <p>Nov 2022 - Present</p>
+            <p>CGPA: 8.01/10</p>
+          </div>
+        </div>
+        
+        <div class="education-item">
+          <div class="education-details">
+            <h3>Sri Vinayaga Hr. Sec. School, Dharmapuri</h3>
+            <p>Higher Secondary Certificate (HSC)</p>
+          </div>
+          <div class="education-period">
+            <p>Jul 2021 - May 2022</p>
+            <p>Percentage: 76%</p>
+          </div>
+        </div>
+        
+        <div class="education-item">
+          <div class="education-details">
+            <h3>Sri Vinayaga Hr. Sec. School, Dharmapuri</h3>
+            <p>Secondary School Leaving Certificate (SSLC)</p>
+          </div>
+          <div class="education-period">
+            <p>Jul 2019 - Mar 2020</p>
+            <p>Percentage: 97.6%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="certifications-section">
+    <div class="container">
+      <h2 class="section-title">Certifications & Courses</h2>
+      <div class="certifications-container">
+        <div class="certification-item">
+          <h3>Livewire - Software Training Institute</h3>
+          <p class="certification-duration">July 2025 - Dec 2025</p>
+          <p>Java Full Stack Development - Comprehensive training covering Java, Spring Boot, 
+          MySQL, HTML, CSS, JavaScript, jQuery, Bootstrap, and REST API integration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h3>Contact Information</h3>
+          <div class="contact-details">
+            <p><i class="fas fa-envelope"></i> <a href="mailto:srikanthxfs.dev@gmail.com">srikanthxfs.dev@gmail.com</a></p>
+            <p><i class="fas fa-phone"></i> +91 9384175250</p>
+            <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/srikanthy07" target="_blank">in/srikanthy07</a></p>
+            <p><i class="fas fa-map-marker-alt"></i> Dharmapuri, Tamil Nadu</p>
+          </div>
+          <h3>Connect With Me</h3>
+          <div class="social-icons">
+            <a href="https://www.linkedin.com/in/srikanthy07" title="LinkedIn" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/Srikanthy07" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:srikanthxfs.dev@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="What is this regarding?">
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" required placeholder="Write your message here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2024 Srikanth. All rights reserved.</p>
+        <p>Java Full Stack Developer | Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Form submission handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      
+      // In a real application, you would send this data to a server
+      alert(`Thank you ${name}! Your message has been received. I'll get back to you soon at ${email}.`);
+      
+      // Reset form
+      this.reset();
+    });
+
+    // Resume download function
+    function downloadResume() {
+      // Create a temporary link element
+      const link = document.createElement('a');
+      link.href = './Sri resume.pdf'; // Path to your resume file
+      link.download = 'Srikanth_Resume.pdf'; // Name for the downloaded file
+      link.style.display = 'none';
+      
+      // Add to DOM, click, and remove
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 50) {
+        nav.style.padding = '15px 50px';
+        nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+      } else {
+        nav.style.padding = '20px 50px';
+        nav.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+      }
+    });
+  </script>
+</body>
+</html>
